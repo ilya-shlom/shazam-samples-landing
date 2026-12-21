@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шазам для сэмплов — бета-тест</title>
+<meta name="description" content="Источник сэмпла за 10 секунд, до релиза. Запишитесь в бесплатный бета-тест.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15131C;--ink2:#221F2D;--paper:#F4F1EA;--accent:#FF5A36;--accent-deep:#C2381A;--soft:#B9B4C7;--line:#3A3548;--mono:'JetBrains Mono',ui-monospace,monospace;}
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{background:var(--ink);color:var(--paper);font-family:'Inter',Arial,sans-serif;font-size:18px;line-height:1.5;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px;color:var(--soft);}
+header a{color:var(--soft);text-decoration:none;}
+header a:hover{color:var(--paper);}
+h1,h2{font-family:'Inter Tight','Inter',Arial,sans-serif;font-weight:800;letter-spacing:-0.045em;margin:0;}
+h1{font-size:clamp(48px,9vw,112px);line-height:0.95;margin-top:72px;}
+h1 .red{color:var(--accent);}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--soft);max-width:640px;margin:28px 0 0;}
+.eyebrow{font-family:var(--mono);font-size:14px;color:var(--soft);margin:0 0 20px;}
+.eyebrow::before{content:"— ";color:var(--accent);}
+.btn{display:inline-block;margin-top:40px;background:var(--accent);color:var(--ink);font-weight:600;font-size:18px;padding:18px 28px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;}
+.btn:hover{background:#ff7454;}
+section{padding:96px 0 0;}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+.col{border-top:3px solid var(--paper);padding-top:20px;}
+.col .n{font-family:var(--mono);font-size:14px;color:var(--accent);}
+.col h3{font-family:'Inter Tight','Inter',sans-serif;font-size:26px;letter-spacing:-0.02em;margin:10px 0 8px;line-height:1.15;}
+.col p{margin:0;color:var(--soft);}
+.result{background:var(--paper);color:var(--ink);padding:32px;margin-top:40px;max-width:640px;}
+.result .k{font-family:var(--mono);font-size:13px;color:var(--accent-deep);}
+.result .t{font-family:'Inter Tight','Inter',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.02em;margin:8px 0 16px;}
+.row{display:flex;gap:24px;border-top:1px solid #D9D3C7;padding:12px 0;}
+.row span:first-child{font-family:var(--mono);font-size:13px;color:#55505F;width:110px;flex:none;}
+h2{font-size:clamp(36px,5.5vw,64px);line-height:1;}
+.form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+form{display:flex;flex-direction:column;gap:20px;}
+label{font-family:var(--mono);font-size:13px;color:var(--soft);display:flex;flex-direction:column;gap:8px;}
+input,select{font:inherit;font-size:18px;color:var(--paper);background:transparent;border:none;border-bottom:2px solid var(--line);padding:10px 0;border-radius:0;outline:none;}
+input:focus,select:focus{border-bottom-color:var(--accent);}
+select option{color:var(--ink);}
+.check{flex-direction:row;align-items:center;gap:12px;font-family:'Inter',sans-serif;font-size:16px;color:var(--paper);}
+.check input{width:20px;height:20px;accent-color:var(--accent);}
+.hp{position:absolute;left:-9999px;}
+.status{font-size:16px;min-height:24px;margin:0;}
+.status.ok{color:var(--accent);font-weight:600;}
+.status.err{color:#ff9a85;}
+.side p{color:var(--soft);margin:16px 0 0;}
+.side a{color:var(--paper);}
+footer{margin-top:120px;padding:24px 0 40px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer a{color:var(--soft);}
+@media (max-width:800px){.cols,.form-wrap{grid-template-columns:1fr;}h1{margin-top:48px;}section{padding-top:64px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>Шазам для сэмплов</span><a href="#beta">Бета-тест →</a></header>
+
+<h1>Источник сэмпла за 10 секунд, <span class="red">до релиза</span></h1>
+<p class="lead">Включите фрагмент трека. Приложение найдёт оригинал сэмпла и покажет, какой кусок взят и как он обработан.</p>
+<a class="btn" href="#beta">Записаться в бесплатную бету</a>
+
+<section>
+<p class="eyebrow">Пример</p>
+<h2>Daft Punk — One More Time</h2>
+<div class="result">
+<p class="k">Источник найден</p>
+<p class="t">Eddie Johns — More Spell on You, 1979</p>
+<div class="row"><span>Фрагмент</span><span>духовой рифф</span></div>
+<div class="row"><span>Обработка</span><span>3 куска риффа, питч вниз, новый порядок</span></div>
+</div>
+</section>
+
+<section>
+<p class="eyebrow">Кому</p>
+<div class="cols">
+<div class="col"><p class="n">01</p><h3>Продюсерам и битмейкерам</h3><p>Час поиска по форумам превращается в 10 секунд. Сразу видно, что согласовать, а что заменить.</p></div>
+<div class="col"><p class="n">02</p><h3>Лейблам</h3><p>Проверка демо до релиза. Незаявленный сэмпл виден заранее, релиз выходит без снятий и претензий.</p></div>
+<div class="col"><p class="n">03</p><h3>Звукорежиссёрам</h3><p>Тайм-код рядом с ответом: включаете оригинал и за 5 секунд слышите, совпало или нет.</p></div>
+</div>
+</section>
+
+<section id="beta">
+<div class="form-wrap">
+<div class="side">
+<p class="eyebrow">Бета-тест</p>
+<h2>Полминуты на форму</h2>
+<p>Бета бесплатная. Если готовы, после конференции созвонимся на 15 минут: расскажете, где прототип ошибается.</p>
+<p>Лейблам: бесплатно проверим 5–10 ваших демо до релиза. Отметьте это в форме.</p>
+<p>Удобнее написать сразу? Telegram <a href="https://t.me/ishlm">@ishlm</a></p>
+</div>
+<form id="beta-form" action="https://formsubmit.co/ilyashlom32@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Шазам для сэмплов: новая заявка в бету">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+<label>Имя<input type="text" name="Имя" required autocomplete="name"></label>
+<label>Telegram или e-mail<input type="text" name="Контакт" required></label>
+<label>Кто вы
+<select name="Роль" required>
+<option value="" selected disabled>Выберите</option>
+<option>Продюсер или битмейкер</option>
+<option>Звукорежиссёр</option>
+<option>Представитель лейбла</option>
+<option>Другое</option>
+</select></label>
+<label class="check"><input type="checkbox" name="Проверка демо (лейбл)" value="да">Хочу бесплатную проверку 5–10 демо</label>
+<label class="check"><input type="checkbox" name="Готов к интервью" value="да">Готов к 15-минутному интервью</label>
+<button class="btn" type="submit" style="margin-top:8px;align-self:flex-start;">Записаться в бету</button>
+<p class="status" id="status" role="status"></p>
+</form>
+</div>
+</section>
+
+<footer><span>Илья Шлом · 2026</span><span><a href="https://t.me/ishlm">tg @ishlm</a> · <a href="mailto:ilyashlom32@gmail.com">ilyashlom32@gmail.com</a></span></footer>
+</div>
+
+<script>
+const form = document.getElementById('beta-form');
+const statusEl = document.getElementById('status');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  statusEl.className = 'status';
+  statusEl.textContent = 'Отправляю…';
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/ilyashlom32@gmail.com', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    statusEl.className = 'status ok';
+    statusEl.textContent = 'Готово! Вы в списке бета-тестеров. Напишу в ближайшие дни.';
+  } catch (err) {
+    statusEl.className = 'status err';
+    statusEl.textContent = 'Не отправилось. Напишите в Telegram @ishlm, запишу вручную.';
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
