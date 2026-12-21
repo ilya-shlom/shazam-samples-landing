@@ -121,7 +121,15 @@ footer a{color:var(--soft);}
 <script>
 const form = document.getElementById('beta-form');
 const statusEl = document.getElementById('status');
+const PAGE = 'https://ilya-shlom.github.io/shazam-samples-landing/';
+form.querySelector('[name="_template"]').insertAdjacentHTML('afterend', '<input type="hidden" name="_next" value="' + PAGE + '?ok=1#beta">');
+if (new URLSearchParams(location.search).get('ok') === '1') {
+  statusEl.className = 'status ok';
+  statusEl.textContent = 'Готово! Вы в списке бета-тестеров. Напишу в ближайшие дни.';
+}
+let nativeSubmit = false;
 form.addEventListener('submit', async (e) => {
+  if (nativeSubmit) return;
   e.preventDefault();
   const btn = form.querySelector('button');
   btn.disabled = true;
@@ -133,15 +141,17 @@ form.addEventListener('submit', async (e) => {
       headers: { 'Accept': 'application/json' },
       body: new FormData(form)
     });
-    if (!res.ok) throw new Error(res.status);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.status);
     form.reset();
     statusEl.className = 'status ok';
     statusEl.textContent = 'Готово! Вы в списке бета-тестеров. Напишу в ближайшие дни.';
-  } catch (err) {
-    statusEl.className = 'status err';
-    statusEl.textContent = 'Не отправилось. Напишите в Telegram @ishlm, запишу вручную.';
-  } finally {
     btn.disabled = false;
+  } catch (err) {
+    console.log('ajax failed, falling back to normal submit:', err);
+    statusEl.textContent = 'Отправляю…';
+    nativeSubmit = true;
+    form.submit();
   }
 });
 </script>
